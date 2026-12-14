@@ -23,11 +23,21 @@
   neuf de GitHub ; TruffleHog local après purge à zéro verified, code 0 ;
   six tests réussis. Le blob Git du rapport Trivy initial est inchangé.
 
-## 2. SAST — False Positive Requalification (`app/main.py`)
-* **Endpoint & Semgrep Rule ID:** *(e.g. `GET /invoices/{invoice_id}/etag` — exact rule ID)*
-* **Source → Sink Analysis & Business Rationale:** *(explain why MD5 is non-cryptographic here, why the ETag contract must be preserved, and how `# nosemgrep` was documented)*
+## 2. SAST et requalification
 
----
+- SQL : merchant_id vient de l'URL et atteint cursor.execute.
+  La requête paramétrée sépare désormais les données du code SQL.
+- Commande : host atteignait un shell via subprocess.check_output.
+  Le simple echo est remplacé par une construction directe de la réponse JSON.
+- YAML : config_yaml est chargé avec safe_load, contrôlé comme dictionnaire,
+  avec HTTP 400 si le YAML est refusé ou invalide.
+- Faux positif : /invoices/{invoice_id}/etag utilise MD5 uniquement pour
+  un cache public, sans propriété de sécurité cryptographique.
+  Le test impose la valeur MD5 exacte ; calcul et test sont conservés.
+  Exception locale justifiée : nosemgrep ciblant
+  python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5.
+- Validation locale : six tests réussis ; Semgrep --error, 200 règles,
+  zéro alerte active, code 0.
 
 ## 3. SCA — Direct vs. Transitive Dependencies & Reachability
 * **Concrete example from this repository:** *(e.g. `fastapi` → `starlette`, `requests` → `urllib3`)*
