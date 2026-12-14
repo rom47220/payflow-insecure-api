@@ -1,0 +1,56 @@
+name: Trivy FS - dependances
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resoudre les transitives pour le scan
+        run: |
+          python -m venv /tmp/payflow-sca
+          /tmp/payflow-sca/bin/python -m pip install -r requirements.txt
+          mkdir -p reports/resolved
+          /tmp/payflow-sca/bin/python -m pip freeze > reports/resolved/requirements.txt
+      - name: Export JSON complet pour analyse et triage
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          format: json
+          output: reports/trivy-fs.json
+          exit-code: '0'
+          skip-dirs: .git,.venv,.tools,tmp
+      - name: Gate HIGH et CRITICAL corrigeables, export SARIF
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: sarif
+          limit-severities-for-sarif: true
+          output: reports/trivy-fs.sarif
+          skip-dirs: .git,.venv,.tools,tmp
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always() && hashFiles('reports/trivy-fs.sarif') != ''
+        with:
+          sarif_file: reports/trivy-fs.sarif
+          category: trivy-fs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trivy-fs-reports
+          path: |
+            reports/trivy-fs.json
+            reports/trivy-fs.sarif
+            reports/resolved/requirements.txt
+          if-no-files-found: warn

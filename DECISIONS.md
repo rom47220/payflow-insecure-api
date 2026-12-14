@@ -23,6 +23,8 @@
   neuf de GitHub ; TruffleHog local après purge à zéro verified, code 0 ;
   six tests réussis. Le blob Git du rapport Trivy initial est inchangé.
 
+---
+
 ## 2. SAST et requalification
 
 - SQL : merchant_id vient de l'URL et atteint cursor.execute.
@@ -39,9 +41,23 @@
 - Validation locale : six tests réussis ; Semgrep --error, 200 règles,
   zéro alerte active, code 0.
 
-## 3. SCA — Direct vs. Transitive Dependencies & Reachability
-* **Concrete example from this repository:** *(e.g. `fastapi` → `starlette`, `requests` → `urllib3`)*
-* **Reachability assessment methodology:** *(how to verify whether a vulnerable function is actually reachable at runtime)*
+---
+
+## 3. SCA et atteignabilité
+
+- Rapport initial conservé : triage/trivy_initial_report.json, 28 alertes.
+- Exemple initial : FastAPI 0.109.0 est déclaré directement et installe
+  Starlette 0.35.1 transitivement. Le scan résolu confirme notamment
+  CVE-2024-47874, liée au parsing multipart et à la consommation mémoire.
+- Aucun usage Form, UploadFile ou request.form identifié dans app/ ;
+  l'endpoint de configuration reçoit du JSON contenant du YAML.
+  Cette revue ne prouve pas l'inatteignabilité de tous les chemins
+  du framework : mise à jour retenue, sans exception CVE.
+- FastAPI passe à 0.168.1 et Starlette à 1.10.0. Le manifeste final
+  fige aussi explicitement les dépendances initialement transitives.
+  urllib3 était déjà déclaré directement et requis par Requests.
+- Validation : pip check réussi, six tests verts, gate Trivy des
+  candidats à zéro HIGH/CRITICAL corrigible, code 0.
 
 ---
 
