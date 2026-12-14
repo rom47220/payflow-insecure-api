@@ -9,3 +9,9 @@ venv/
 # Rapports de travail et outils locaux
 reports/
 .tools/
+
+# Fichiers locaux Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
