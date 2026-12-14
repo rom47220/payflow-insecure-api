@@ -5,12 +5,20 @@
 
 ---
 
-## 1. Secret Management — Gitleaks, TruffleHog & Revocation
-* **Secrets purged via `git-filter-repo`:** *(list cleaned files/commits in `.env` and `app/config.py`)*
-* **TruffleHog active verification proof (temporary live secret + revocation):** *(document the temporary zero-privilege secret tested, verified detection, immediate revocation, return to `0 verified`, and why revocation always takes priority over history rewriting)*
-* **`.gitleaks.toml` allowlist rationale:** *(justify scoping the allowlist strictly to the test fixture in `tests/test_api.py`)*
+## 1. Secrets et hygiène Git
 
----
+- Les deux valeurs de `app/config.py` sont externalisées via `os.getenv`.
+  L'allowlist Gitleaks conserve uniquement la fixture exacte de
+  `tests/test_api.py`, pour le détecteur Stripe : chemin ET ligne exacts.
+- Preuve live : PAT GitHub classique sans scopes, dans un dépôt local
+  isolé non poussé. Avant suppression : détecteur Github, Verified=True,
+  code 183. Après suppression du jeton dans GitHub : zéro résultat
+  verified, code 0, aucune erreur réseau signalée.
+- Rapports privés horodatés le 14/12/2026 à 15:37:39 et 15:38:06
+  (heures locales affichées). Heure exacte de révocation non relevée.
+  Aucune valeur de jeton publiée.
+- État actuel : scans des fichiers app/ et tests/ verts ; TruffleHog CI
+  vert. Gitleaks historique reste bloquant : purge encore à réaliser.
 
 ## 2. SAST — False Positive Requalification (`app/main.py`)
 * **Endpoint & Semgrep Rule ID:** *(e.g. `GET /invoices/{invoice_id}/etag` — exact rule ID)*
