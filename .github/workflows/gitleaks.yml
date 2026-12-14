@@ -1,0 +1,21 @@
+name: Gitleaks - secrets et historique
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scanner tous les commits disponibles
+        run: >-
+          docker run --rm -v "$PWD:/repo" -w /repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1
+          git . --log-opts="--all" --redact --exit-code 1
+      - name: Scanner aussi les fichiers courants
+        run: >-
+          docker run --rm -v "$PWD:/repo" -w /repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1
+          dir . --redact --exit-code 1
