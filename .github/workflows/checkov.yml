@@ -1,0 +1,29 @@
+name: Checkov - Terraform et Kubernetes
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p reports
+      - uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra/
+          framework: terraform,kubernetes
+          soft_fail: false
+          output_format: cli,sarif
+          output_file_path: console,reports/checkov.sarif
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always() && hashFiles('reports/checkov.sarif') != ''
+        with:
+          sarif_file: reports/checkov.sarif
+          category: checkov
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkov-report
+          path: reports/checkov.sarif
+          if-no-files-found: warn

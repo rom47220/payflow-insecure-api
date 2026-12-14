@@ -81,6 +81,13 @@
   /health OK et deux transactions renvoyées pour M-1001.
 - Scan Trivy : paquets système et Python analysés ;
   filtre HIGH/CRITICAL avec correctif disponible, code 0.
+- IaC : bucket privé, accès IAM uniformisé, versioning et logs ;
+  Cloud SQL en réseau privé avec TLS, sauvegardes et journalisation.
+  Kubernetes : non-root, permissions minimales, ressources bornées,
+  sondes de santé et NetworkPolicy.
+- Checkov : Kubernetes 89/89 et Terraform 48/48, zéro contrôle ignoré.
+  Terraform 1.9.8 validate réussi avec Google 5.45.2 verrouillé.
+  Validation statique uniquement : aucun déploiement.
 
 ---
 
