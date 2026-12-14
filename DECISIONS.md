@@ -17,8 +17,11 @@
 - Rapports privés horodatés le 14/12/2026 à 15:37:39 et 15:38:06
   (heures locales affichées). Heure exacte de révocation non relevée.
   Aucune valeur de jeton publiée.
-- État actuel : scans des fichiers app/ et tests/ verts ; TruffleHog CI
-  vert. Gitleaks historique reste bloquant : purge encore à réaliser.
+- Purge réalisée avec git-filter-repo : retrait du `.env` historique
+  et remplacement de sept valeurs dans les fichiers et messages.
+  Contrôles : Gitleaks à zéro alerte sur neuf commits depuis un clone
+  neuf de GitHub ; TruffleHog local après purge à zéro verified, code 0 ;
+  six tests réussis. Le blob Git du rapport Trivy initial est inchangé.
 
 ## 2. SAST — False Positive Requalification (`app/main.py`)
 * **Endpoint & Semgrep Rule ID:** *(e.g. `GET /invoices/{invoice_id}/etag` — exact rule ID)*
