@@ -5,3 +5,7 @@ venv/
 .env
 *.db
 .pytest_cache/
+
+# Rapports de travail et outils locaux
+reports/
+.tools/
