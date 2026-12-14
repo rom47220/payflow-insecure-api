@@ -1,0 +1,36 @@
+name: Trivy Image - conteneur
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire sans publier l'image
+        run: docker build -t payflow:${{ github.sha }} .
+      - run: mkdir -p reports
+      - name: Gate HIGH et CRITICAL corrigeables
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: payflow:${{ github.sha }}
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: sarif
+          limit-severities-for-sarif: true
+          output: reports/trivy-image.sarif
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always() && hashFiles('reports/trivy-image.sarif') != ''
+        with:
+          sarif_file: reports/trivy-image.sarif
+          category: trivy-image
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trivy-image-report
+          path: reports/trivy-image.sarif
+          if-no-files-found: warn

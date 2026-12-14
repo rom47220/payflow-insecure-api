@@ -61,13 +61,26 @@
 
 ---
 
-## 4. Container Hardening — Before vs. After
-| Metric | Initial `Dockerfile` (Vulnerable) | Hardened `Dockerfile` (Multi-Stage / Non-Root) |
-| :--- | :---: | :---: |
-| **Image Size (MB)** | *(fill in)* | *(fill in)* |
-| **Runtime User (`UID`)** | `root (0)` | *(fill in)* |
-| **Shell / `curl` / `nc` Present** | Yes | *(fill in)* |
-| **Trivy `HIGH` / `CRITICAL` CVEs** | *(fill in)* | *(fill in)* |
+## 4. Durcissement du conteneur — avant/après
+
+| Mesure | Avant | Après |
+|---|---:|---:|
+| Taille (octets) | 1801484966 | 296573860 |
+| UID effectif | 0 | 10001 |
+| Shell | Présent | Présent |
+| curl / wget / nc / vim | Présents | Absents |
+| HIGH / CRITICAL corrigibles | 182 / 1 | 0 / 0 |
+
+- Réduction de taille de 83,5 %. Construction multi-stage,
+  base slim, dépendances isolées et copie limitée à app/.
+  .dockerignore exclut notamment Git, rapports et fichiers .env.
+- Bases analysées : Debian 13.8 avant, 12.15 après.
+  Le shell reste présent dans slim.
+- API validée avec système de fichiers en lecture seule,
+  /tmp en tmpfs, capacités retirées et no-new-privileges :
+  /health OK et deux transactions renvoyées pour M-1001.
+- Scan Trivy : paquets système et Python analysés ;
+  filtre HIGH/CRITICAL avec correctif disponible, code 0.
 
 ---
 
