@@ -1,0 +1,23 @@
+name: TruffleHog - Secret Verification
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  trufflehog:
+    name: TruffleHog
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan verified secrets
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --only-verified
