@@ -3,8 +3,6 @@ kind: Deployment
 metadata:
   name: payflow-insecure-api
   namespace: production
-  labels:
-    app: payflow-insecure-api
 spec:
   replicas: 2
   selector:
@@ -15,13 +13,45 @@ spec:
       labels:
         app: payflow-insecure-api
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: payflow-insecure-api
-          image: ghcr.io/payflow/payflow-insecure-api:latest
+          image: payflow@sha256:f08ed280f19ae294a0cdcb03c43ad22874772c4a4047a2a3216ef47d39c80c79
+          imagePullPolicy: Always
           ports:
             - containerPort: 8000
           securityContext:
-            privileged: true
-            runAsUser: 0
-            allowPrivilegeEscalation: true
-            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
