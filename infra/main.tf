@@ -15,7 +15,11 @@ provider "google" {
   region  = "europe-west1"
 }
 
-# 1. GCS Bucket for merchant invoices & payment exports
+# 1. GCS Bucket
+variable "audit_log_bucket_name" {
+  type = string
+}
+
 resource "google_storage_bucket" "payflow_invoices" {
   name                        = "payflow-fintech-invoices-prod"
   location                    = "EU"
@@ -32,51 +36,40 @@ resource "google_storage_bucket" "payflow_invoices" {
   }
 }
 
-# 2. VPC Firewall rules
-resource "google_compute_network" "payflow" {
-  name                    = "payflow-private"
-  auto_create_subnetworks = false
-}
+# 2. VPC Firewall
+resource "google_compute_firewall" "restrict_admin" {
+  name    = "payflow-restrict-admin"
+  network = "default"
 
-resource "google_compute_global_address" "private_services" {
-  name          = "payflow-private-services"
-  purpose       = "VPC_PEERING"
-  address_type  = "INTERNAL"
-  prefix_length = 16
-  network       = google_compute_network.payflow.id
-}
-
-resource "google_service_networking_connection" "private_services" {
-  network = google_compute_network.payflow.id
-  service = "servicenetworking.googleapis.com"
-  reserved_peering_ranges = [
-    google_compute_global_address.private_services.name
-  ]
-}
-
-resource "google_compute_firewall" "deny_ingress" {
-  name          = "payflow-deny-ingress"
-  network       = google_compute_network.payflow.id
-  direction     = "INGRESS"
-  priority      = 65534
-  source_ranges = ["0.0.0.0/0"]
-
-  deny {
-    protocol = "all"
+  allow {
+    protocol = "tcp"
+    ports    = ["22", "5432"]
   }
+# Mettre une vraie plage d'adresses IP autorisées pour l'accès SSH et PostgreSQL, plutôt que d'autoriser tout le monde en PROD.
+  source_ranges = ["10.0.0.0/24"]
 }
 
-# 3. Cloud SQL PostgreSQL instance for PayFlow transactions
+# 3. Cloud SQL PostgreSQL
 resource "google_sql_database_instance" "payflow_db" {
   name                = "payflow-postgres-prod"
   database_version    = "POSTGRES_18"
   region              = "europe-west1"
   deletion_protection = true
-  depends_on = [
-    google_service_networking_connection.private_services
-  ]
+
   settings {
     tier = "db-f1-micro"
+
+    ip_configuration {
+      ipv4_enabled    = false
+      private_network = "projects/payflow-fintech-prod/global/networks/default"
+      require_ssl     = true
+      ssl_mode        = "TRUSTED_CLIENT_CERTIFICATE_REQUIRED"
+    }
+
+    backup_configuration {
+      enabled = true
+    }
+
     database_flags {
       name  = "log_hostname"
       value = "on"
@@ -121,21 +114,5 @@ resource "google_sql_database_instance" "payflow_db" {
       name  = "log_duration"
       value = "on"
     }
-
-    ip_configuration {
-      ipv4_enabled    = false
-      private_network = google_compute_network.payflow.id
-      require_ssl     = true
-      ssl_mode        = "TRUSTED_CLIENT_CERTIFICATE_REQUIRED"
-    }
-
-    backup_configuration {
-      enabled = true
-    }
   }
-}
-
-variable "audit_log_bucket_name" {
-  type        = string
-  description = "Bucket prive existant pour centraliser les journaux, a fournir avant un deploiement."
 }

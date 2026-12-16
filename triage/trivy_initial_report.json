@@ -3,18 +3,17 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a274d0-ec92-7d6d-8c1c-550af2b8a811",
-  "CreatedAt": "2026-12-14T13:49:38.834881898Z",
-  "ArtifactID": "sha256:e3c0f5f5b8a6b5722de3bbc6061d33e2231b3e3aae420861f2801aef57d86b2c",
+  "ReportID": "01a28098-0aed-7567-92f6-ab1cdacadd08",
+  "CreatedAt": "2026-12-16T20:42:57.645355221Z",
+  "ArtifactID": "sha256:453a6b1843f4015daa45a7db7b8d5c3c2e8c91d9f3f5fb3132b420aca05824a8",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
-    "RepoURL": "https://github.com/rom47220/payflow-insecure-api.git",
-    "Branch": "preparation/etat-initial",
-    "Commit": "0f2413f3bf56eef0359a6a1c1d68d2db362a604f",
-    "CommitMsg": "chore: add Dockerfile, cloud IaC manifests, triage skeleton and lab docs",
-    "Author": "PayFlow DevOps Bot \u003cdevops@payflow.internal\u003e",
-    "Committer": "PayFlow DevOps Bot \u003cdevops@payflow.internal\u003e"
+    "Branch": "revision-lucas",
+    "Commit": "3912197aaa5ff4a43dfcfe6a875a965db9066581",
+    "CommitMsg": "fix: correction des vulnerabilites SAST et ajout de Semgrep",
+    "Author": "Astradar \u003clucas.dumoulin.iphone@gmail.com\u003e",
+    "Committer": "Astradar \u003clucas.dumoulin.iphone@gmail.com\u003e"
   },
   "Results": [
     {
@@ -179,7 +178,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:cbbefeaa127d087f2a85e82b492ee3891fa42ae492a2d84d8b7c51ad0f5a073d",
+          "Fingerprint": "sha256:9d4b5900c622afc3891090b822b4ae1b1579de5f9ca155e84069ef95684780d9",
           "Title": "jinja2: HTML attribute injection when passing user input as keys to xmlattr filter",
           "Description": "Jinja is an extensible templating engine. Special placeholders in the template allow writing code similar to Python syntax. It is possible to inject arbitrary HTML attributes into the rendered HTML template, potentially leading to Cross-Site Scripting (XSS). The Jinja `xmlattr` filter can be abused to inject arbitrary HTML attribute keys and values, bypassing the auto escaping mechanism and potentially leading to XSS. It may also be possible to bypass attribute validation checks if they are blacklist-based.",
           "Severity": "MEDIUM",
@@ -215,14 +214,13 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2024:2348",
-            "https://access.redhat.com/errata/RHSA-2024:3102",
             "https://access.redhat.com/security/cve/CVE-2024-22195",
             "https://bugzilla.redhat.com/2257854",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2257854",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-22195",
             "https://errata.almalinux.org/9/ALSA-2024-2348.html",
-            "https://errata.rockylinux.org/RLSA-2024:3102",
+            "https://errata.rockylinux.org/RLSA-2024:2348",
             "https://github.com/pallets/jinja",
             "https://github.com/pallets/jinja/commit/716795349a41d4983a9a4771f7d883c96ea17be7",
             "https://github.com/pallets/jinja/releases/tag/3.1.3",
@@ -264,7 +262,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:5d97c13a98e30dce83c6a012767984d771dc03acba9554a994c1e4213e3b33c8",
+          "Fingerprint": "sha256:da6a5b9879d8c99981ba58d4986265cf58dfe43aa690c135fe0a0961383f553a",
           "Title": "jinja2: accepts keys containing non-attribute characters",
           "Description": "Jinja is an extensible templating engine. The `xmlattr` filter in affected versions of Jinja accepts keys containing non-attribute characters. XML/HTML attributes cannot contain spaces, `/`, `\u003e`, or `=`, as each would then be interpreted as starting a separate attribute. If an application accepts keys (as opposed to only values) as user input, and renders these in pages that other users see as well, an attacker could use this to inject other attributes and perform XSS. The fix for CVE-2024-22195 only addressed spaces but not other characters. Accepting keys as user input is now explicitly considered an unintended use case of the `xmlattr` filter, and code that does so without otherwise validating the input should be flagged as insecure, regardless of Jinja version. Accepting _values_ as user input continues to be safe. This vulnerability is fixed in 3.1.4.",
           "Severity": "MEDIUM",
@@ -294,7 +292,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2024:4231",
             "https://access.redhat.com/errata/RHSA-2024:9150",
             "https://access.redhat.com/security/cve/CVE-2024-34064",
             "https://bugzilla.redhat.com/2279476",
@@ -302,7 +299,7 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-34064",
             "https://errata.almalinux.org/9/ALSA-2024-9150.html",
-            "https://errata.rockylinux.org/RLSA-2024:4231",
+            "https://errata.rockylinux.org/RLSA-2024:9150",
             "https://github.com/pallets/jinja",
             "https://github.com/pallets/jinja/commit/0668239dc6b44ef38e7a6c9f91f312fd4ca581cb",
             "https://github.com/pallets/jinja/security/advisories/GHSA-h75v-3vvj-5mfj",
@@ -344,7 +341,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:f068db10ca04fabba41cc4a1b37330eacb1e0fb9e9d40e9116f28049504cd32e",
+          "Fingerprint": "sha256:d28ac837d7c795d067e71aad0cd8e1d48efb9d1d771684c2fac8cfae4b90dc9d",
           "Title": "jinja2: Jinja has a sandbox breakout through malicious filenames",
           "Description": "Jinja is an extensible templating engine. In versions on the 3.x branch prior to 3.1.5, a bug in the Jinja compiler allows an attacker that controls both the content and filename of a template to execute arbitrary Python code, regardless of if Jinja's sandbox is used. To exploit the vulnerability, an attacker needs to control both the filename and the contents of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates where the template author can also choose the template filename. This vulnerability is fixed in 3.1.5.",
           "Severity": "MEDIUM",
@@ -423,7 +420,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:259da2f6df6c7da3432475bb1880ea3acf0ffe9e76fe4c3a0bea84d01cc0738e",
+          "Fingerprint": "sha256:6b9e13465b3b1e5e773b425de174ec56cfd726022720d43daded27e554822b93",
           "Title": "jinja2: Jinja has a sandbox breakout through indirect reference to format method",
           "Description": "Jinja is an extensible templating engine. Prior to 3.1.5, An oversight in how the Jinja sandboxed environment detects calls to str.format allows an attacker that controls the content of a template to execute arbitrary Python code. To exploit the vulnerability, an attacker needs to control the content of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates. Jinja's sandbox does catch calls to str.format and ensures they don't escape the sandbox. However, it's possible to store a reference to a malicious string's format method, then pass that to a filter that calls it. No such filters are built-in to Jinja, but could be present through custom filters in an application. After the fix, such indirect calls are also handled by the sandbox. This vulnerability is fixed in 3.1.5.",
           "Severity": "MEDIUM",
@@ -457,14 +454,13 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2025:0667",
-            "https://access.redhat.com/errata/RHSA-2025:0711",
             "https://access.redhat.com/security/cve/CVE-2024-56326",
             "https://bugzilla.redhat.com/2333856",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2333856",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-56326",
             "https://errata.almalinux.org/9/ALSA-2025-0667.html",
-            "https://errata.rockylinux.org/RLSA-2025:0711",
+            "https://errata.rockylinux.org/RLSA-2025:0667",
             "https://github.com/pallets/jinja",
             "https://github.com/pallets/jinja/commit/48b0687e05a5466a91cd5812d604fa37ad0943b4",
             "https://github.com/pallets/jinja/releases/tag/3.1.5",
@@ -500,7 +496,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:1c92428875f785ae6b31d682e7139ae713f371670b9fc7886e746f968add25ac",
+          "Fingerprint": "sha256:0ac642d49296493de5baacf593e4ada7e8917796373c1290c94531de1edb9cfc",
           "Title": "jinja2: Jinja sandbox breakout through attr filter selecting format method",
           "Description": "Jinja is an extensible templating engine. Prior to 3.1.6, an oversight in how the Jinja sandboxed environment interacts with the |attr filter allows an attacker that controls the content of a template to execute arbitrary Python code. To exploit the vulnerability, an attacker needs to control the content of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates. Jinja's sandbox does catch calls to str.format and ensures they don't escape the sandbox. However, it's possible to use the |attr filter to get a reference to a string's plain format method, bypassing the sandbox. After the fix, the |attr filter no longer bypasses the environment's attribute lookup. This vulnerability is fixed in 3.1.6.",
           "Severity": "MEDIUM",
@@ -535,7 +531,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2025:3388",
             "https://access.redhat.com/errata/RHSA-2025:3406",
             "https://access.redhat.com/security/cve/CVE-2025-27516",
             "https://bugzilla.redhat.com/2350190",
@@ -543,7 +538,7 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-27516",
             "https://errata.almalinux.org/9/ALSA-2025-3406.html",
-            "https://errata.rockylinux.org/RLSA-2025:3388",
+            "https://errata.rockylinux.org/RLSA-2025:3406",
             "https://github.com/pallets/jinja",
             "https://github.com/pallets/jinja/commit/90457bbf33b8662926ae65cdde4c4c32e756e403",
             "https://github.com/pallets/jinja/releases/tag/3.1.6",
@@ -581,7 +576,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:2893681dd45683ab22d74922cc3b24a3375e7b0d2a8366d53ee132f263b73d1f",
+          "Fingerprint": "sha256:da3372d0f83f4897017821367aa026466fbaef936e6f31150d5b019fc0355af9",
           "Title": "pytest: pytest: Denial of Service or Privilege Escalation via insecure temporary directory handling",
           "Description": "pytest through 9.0.2 on UNIX relies on directories with the /tmp/pytest-of-{user} name pattern, which allows local users to cause a denial of service or possibly gain privileges.",
           "Severity": "MEDIUM",
@@ -638,7 +633,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:83097c393b86eafcb1f33a13da87df8181aa73e943006dcfbc1d887bf7c403b1",
+          "Fingerprint": "sha256:c4278771e435e54d4aa3290406ab8f3e7b2bd64670a41feb73cf93766998ac21",
           "Title": "`python-multipart` is a streaming multipart parser for Python. When us ...",
           "Description": "`python-multipart` is a streaming multipart parser for Python. When using form data, `python-multipart` uses a Regular Expression to parse the HTTP `Content-Type` header, including options. An attacker could send a custom-made `Content-Type` option that is very difficult for the RegEx to process, consuming CPU resources and stalling indefinitely (minutes or more) while holding the main event loop. This means that process can't handle any more requests, leading to regular expression denial of service. This vulnerability has been patched in version 0.0.7.",
           "Severity": "HIGH",
@@ -702,7 +697,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:10e89a4c62b0f43eb8e6b07a71102f3f2fb5fd558be29b83c4fee550eaa3a70d",
+          "Fingerprint": "sha256:a4ddb30c4d5ab268b1c7def01e10f49610f934b2239a890078c2ee4d8d6eebd7",
           "Title": "python-multipart: python-multipart has a DoS via deformation `multipart/form-data` boundary",
           "Description": "python-multipart is a streaming multipart parser for Python. When parsing form data, python-multipart skips line breaks (CR \\r or LF \\n) in front of the first boundary and any tailing bytes after the last boundary. This happens one byte at a time and emits a log event each time, which may cause excessive logging for certain inputs. An attacker could abuse this by sending a malicious request with lots of data before the first or after the last boundary, causing high CPU load and stalling the processing thread for a significant amount of time. In case of ASGI application, this could stall the event loop and prevent other requests from being processed, resulting in a denial of service (DoS). This vulnerability is fixed in 0.0.18.",
           "Severity": "HIGH",
@@ -759,7 +754,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:935515367331179c7dfd969e8d23c76522ccb66fbe5fe5fa7e655d3f589288dd",
+          "Fingerprint": "sha256:db9c18ee36b9639571c085d07387aec6e5113008b23f00fdfdc0e2398f1e8ce8",
           "Title": "python-multipart: Python-Multipart: Arbitrary file write via path traversal vulnerability",
           "Description": "Python-Multipart is a streaming multipart parser for Python. Prior to version 0.0.22, a Path Traversal vulnerability exists when using non-default configuration options `UPLOAD_DIR` and `UPLOAD_KEEP_FILENAME=True`. An attacker can write uploaded files to arbitrary locations on the filesystem by crafting a malicious filename. Users should upgrade to version 0.0.22 to receive a patch or, as a workaround, avoid using `UPLOAD_KEEP_FILENAME=True` in project configurations.",
           "Severity": "HIGH",
@@ -833,7 +828,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:50e4ef39c6ebd1588a01b47ca2fb6afa502691730e250d49e31509703f60a8ec",
+          "Fingerprint": "sha256:923855779cad587857ca72df4f7059cba3d98aa2d28d0448349ed39164a5b494",
           "Title": "python-multipart: python-multipart: Denial of Service via excessive multipart part headers",
           "Description": "Python-Multipart is a streaming multipart parser for Python. Prior to 0.0.27, python-multipart has a denial of service vulnerability in multipart part header parsing. When parsing multipart/form-data, MultipartParser previously had no limit on the number of part headers or the size of an individual part header. An attacker could send a request with either many repeated headers without terminating the header block or a single very large header value, causing excessive CPU work before request rejection or completion. This vulnerability is fixed in 0.0.27.",
           "Severity": "HIGH",
@@ -896,7 +891,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:6727a992f746a9a58bd5b34390c13fc24157d9b4549b5fac98c124810d769d3c",
+          "Fingerprint": "sha256:e75666b4abf2031954d34ba19e868622fdc10a569cc2581219d05126099e4142",
           "Title": "python-multipart: Python-Multipart: Denial of Service via crafted form-urlencoded bodies",
           "Description": "Python-Multipart is a streaming multipart parser for Python. Prior to 0.0.30, when parsing application/x-www-form-urlencoded bodies, QuerystringParser located the field separator with a two step lookup: it first scanned the entire remaining buffer for \u0026, and only when no \u0026 existed anywhere ahead did it fall back to scanning for ;. For a body that uses ; as the separator and contains no \u0026, every field iteration performed a full failed \u0026 scan over the entire remaining buffer before locating the nearby ;. With N semicolon separated fields in a chunk of size B, this yields O(B^2) byte comparisons per chunk. An attacker can submit a small crafted body of the form a;a;a;... and cause the parser to spend seconds of CPU per request. A handful of concurrent requests can exhaust worker processes. This vulnerability is fixed in 0.0.30.",
           "Severity": "HIGH",
@@ -948,7 +943,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:f0eaeb002ec49a130f99bae778b20a2c8d46197748d772232016163ab7e48160",
+          "Fingerprint": "sha256:ade73ad8807c6886c723570c2fcd36e73b2761a3f9fa9be9e6de3fc3d3c0018c",
           "Title": "python-multipart: Python-Multipart: Denial of Service via crafted multipart/form-data requests",
           "Description": "Python-Multipart is a streaming multipart parser for Python. Versions prior to 0.0.26 have a denial of service vulnerability when parsing crafted `multipart/form-data` requests with large preamble or epilogue sections. Upgrade to version 0.0.26 or later, which skips ahead to the next boundary candidate when processing leading CR/LF data and immediately discards epilogue data after the closing boundary.",
           "Severity": "MEDIUM",
@@ -1002,7 +997,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:48c01513c54f0a8f86e2d3983a934a3a378bd7a27f25b9946f2c4cb8e16c36bd",
+          "Fingerprint": "sha256:6ad9ff8af4fe6365612a5dfe6b9b2047cb288fb428108f717f7c4cd8b4f5db3a",
           "Title": "multipart: Python-Multipart: Information disclosure via header parsing discrepancy",
           "Description": "Python-Multipart is a streaming multipart parser for Python. Prior to 0.0.30, parse_options_header parsed Content-Disposition (and Content-Type) headers with email.message.Message, which transparently applies RFC 2231/5987 decoding. The extended parameter syntax (filename*=charset'lang'value, name*=..., and the filename*0/filename*1 continuation form) is decoded and surfaced under the bare filename/name key, and overrides the plain parameter when both are present. RFC 7578 §4.2 explicitly forbids the filename* form in multipart/form-data. Components that follow RFC 7578, or that do not implement RFC 2231/5987 decoding for multipart/form-data (WAFs, proxies, gateways), may interpret such a header differently. An attacker can exploit that difference to smuggle a different field name or filename past an upstream inspector to the backend. This vulnerability is fixed in 0.0.30.",
           "Severity": "LOW",
@@ -1062,7 +1057,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:7e33bce4f205145c102fcf40cb3de4cbf7957c8c7dcaf45e4f917b822d1f3cbb",
+          "Fingerprint": "sha256:af31041269faab8c087596585574d95842cbc77ff3f23ba7e2152b26e680e124",
           "Title": "python-multipart: Python-Multipart: Information disclosure due to parser differential in form data handling",
           "Description": "Python-Multipart is a streaming multipart parser for Python. Prior to 0.0.30, QuerystringParser treated ; as a field separator in application/x-www-form-urlencoded bodies, in addition to \u0026. The WHATWG URL standard, modern browsers, and Python's urllib.parse (since the CVE-2021-23336 fix) treat only \u0026 as a separator. This creates a parser differential: the same bytes are tokenized into different fields than a WHATWG compliant intermediary would produce, allowing an attacker to smuggle extra form fields past an upstream body inspecting component. This vulnerability is fixed in 0.0.30.",
           "Severity": "LOW",
@@ -1114,7 +1109,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:2fdd5703481766c284a96729bfe8a689bc74ab3a658d37d9fb647b4a1c5de229",
+          "Fingerprint": "sha256:acbc6d11c7a8930574cec02401f0a2777996ab0216cd27203c8603c168f3f2f3",
           "Title": "python-multipart: Python-Multipart: Negative Content-Length in parse_form buffers the entire body in memory",
           "Description": "Python-Multipart is a streaming multipart parser for Python. Prior to 0.0.31, parse_form() did not validate the Content-Length header before using it to bound its chunked read of the request body. A negative Content-Length turned the bounded read into a read-until-EOF, so the entire body was loaded into memory in a single read instead of in fixed-size chunks. This vulnerability is fixed in 0.0.31.",
           "Severity": "LOW",
@@ -1165,7 +1160,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:89be230005fe07602756abe2f0282d6531037ae059fe947c59ab6ab62396a017",
+          "Fingerprint": "sha256:a4a6ede1caa82a2873262262ca448653dc63b4598f8180e705643310e5c0f827",
           "Title": "requests: subsequent requests to the same host ignore cert verification",
           "Description": "Requests is a HTTP library. Prior to 2.32.0, when making requests through a Requests `Session`, if the first request is made with `verify=False` to disable cert verification, all subsequent requests to the same host will continue to ignore cert verification regardless of changes to the value of `verify`. This behavior will continue for the lifecycle of the connection in the connection pool. This vulnerability is fixed in 2.32.0.",
           "Severity": "MEDIUM",
@@ -1195,7 +1190,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2025:0012",
             "https://access.redhat.com/errata/RHSA-2025:7049",
             "https://access.redhat.com/security/cve/CVE-2024-35195",
             "https://bugzilla.redhat.com/2282114",
@@ -1203,7 +1197,7 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-35195",
             "https://errata.almalinux.org/9/ALSA-2025-7049.html",
-            "https://errata.rockylinux.org/RLSA-2025:0012",
+            "https://errata.rockylinux.org/RLSA-2025:7049",
             "https://github.com/psf/requests",
             "https://github.com/psf/requests/commit/a58d7f2ffb4d00b46dca2d70a3932a0b37e22fac",
             "https://github.com/psf/requests/pull/6655",
@@ -1241,7 +1235,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:75bc349e4755e37a5250961efffdb4cdab9d33cec238f1274c3a05806fad296e",
+          "Fingerprint": "sha256:db42386edb6cf520136614155fd93a1528b5632f3f53e8eb051ffbc4b845b5ae",
           "Title": "requests: Requests vulnerable to .netrc credentials leak via malicious URLs",
           "Description": "Requests is a HTTP library. Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs. Users should upgrade to version 2.32.4 to receive a fix. For older versions of Requests, use of the .netrc file can be disabled with `trust_env=False` on one's Requests Session.",
           "Severity": "MEDIUM",
@@ -1277,14 +1271,13 @@
             "http://www.openwall.com/lists/oss-security/2025/06/04/1",
             "http://www.openwall.com/lists/oss-security/2025/06/04/6",
             "https://access.redhat.com/errata/RHSA-2025:12519",
-            "https://access.redhat.com/errata/RHSA-2025:13234",
             "https://access.redhat.com/security/cve/CVE-2024-47081",
             "https://bugzilla.redhat.com/2371272",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2371272",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-47081",
             "https://errata.almalinux.org/9/ALSA-2025-12519.html",
-            "https://errata.rockylinux.org/RLSA-2025:13234",
+            "https://errata.rockylinux.org/RLSA-2025:12519",
             "https://github.com/advisories/GHSA-9hjg-9r4m-mvj7",
             "https://github.com/psf/requests",
             "https://github.com/psf/requests/commit/96ba401c1296ab1dda74a2365ef36d88f7d144ef",
@@ -1326,7 +1319,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:140e6e007bf7575326d0fd8cb72af5810778637cb42e703a94c28953050bfdf7",
+          "Fingerprint": "sha256:e69ab10c95bf3fe4bbd933ae7b6e4e46e66d315190272cf7d699a9165822cef3",
           "Title": "requests: Requests: Security bypass due to predictable temporary file creation",
           "Description": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one. Standard usage of the Requests library is not affected by this vulnerability. Only applications that call `extract_zipped_paths()` directly are impacted. Starting in version 2.33.0, the library extracts files to a non-deterministic location. If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access.",
           "Severity": "MEDIUM",
@@ -1388,7 +1381,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:03b00b8d4ee0b67f779ac55529bc7818719790f1336a9656ad6b8a465e75389c",
+          "Fingerprint": "sha256:f53779251be7308d5dec043127ac7847507f746e259f1b0d9b7c2c7bcec29d7a",
           "Title": "python-urllib3: Cookie request header isn't stripped during cross-origin redirects",
           "Description": "urllib3 is a user-friendly HTTP client library for Python. urllib3 doesn't treat the `Cookie` HTTP header special or provide any helpers for managing cookies over HTTP, that is the responsibility of the user. However, it is possible for a user to specify a `Cookie` header and unknowingly leak information via HTTP redirects to a different origin if that user doesn't disable redirects explicitly. This issue has been patched in urllib3 version 1.26.17 or 2.0.5.",
           "Severity": "HIGH",
@@ -1425,17 +1418,14 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2024:0116",
             "https://access.redhat.com/errata/RHSA-2024:2159",
             "https://access.redhat.com/security/cve/CVE-2023-43804",
             "https://bugzilla.redhat.com/2242493",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2242493",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2246840",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-43804",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-45803",
             "https://errata.almalinux.org/9/ALSA-2024-2159.html",
-            "https://errata.rockylinux.org/RLSA-2024:0116",
+            "https://errata.rockylinux.org/RLSA-2024:2159",
             "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2023-192.yaml",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/01220354d389cd05474713f8c982d05c9b17aafb",
@@ -1482,7 +1472,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:a1f070c2cfb42dba43379b00a022409f2864a5d6059abb63f1a722e301903770",
+          "Fingerprint": "sha256:a34dd3df33f4485a81c0bf98c1a05a6d3a90c7014658fb9c1ce2a9037fdb08ce",
           "Title": "urllib3: urllib3: Unbounded decompression chain leads to resource exhaustion",
           "Description": "urllib3 is a user-friendly HTTP client library for Python. Starting in version 1.24 and prior to 2.6.0, the number of links in the decompression chain was unbounded allowing a malicious server to insert a virtually unlimited number of compression steps leading to high CPU usage and massive memory allocation for the decompressed data. This vulnerability is fixed in 2.6.0.",
           "Severity": "HIGH",
@@ -1517,8 +1507,8 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:1087",
             "https://access.redhat.com/errata/RHSA-2026:1239",
-            "https://access.redhat.com/errata/RHSA-2026:1254",
             "https://access.redhat.com/security/cve/CVE-2025-66418",
             "https://advisory.echohq.com/cve/CVE-2025-66418",
             "https://bugzilla.redhat.com/2419455",
@@ -1532,7 +1522,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66471",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-21441",
             "https://errata.almalinux.org/9/ALSA-2026-1239.html",
-            "https://errata.rockylinux.org/RLSA-2026:1254",
+            "https://errata.rockylinux.org/RLSA-2026:1087",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/24d7b67eac89f94e11003424bcf0d8f7b72222a8",
             "https://github.com/urllib3/urllib3/security/advisories/GHSA-gm62-xv2j-4w53",
@@ -1568,7 +1558,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:552ef1bf9d3cf594f693ecd044a5d0b1e709a0854a1467502d4283b4e6ced27e",
+          "Fingerprint": "sha256:a3eb520eaf3c2c34077f0c82bd6224963fff908b73d0e9de763fc5970cab9105",
           "Title": "urllib3: urllib3 Streaming API improperly handles highly compressed data",
           "Description": "urllib3 is a user-friendly HTTP client library for Python. Starting in version 1.0 and prior to 2.6.0, the Streaming API improperly handles highly compressed data. urllib3's streaming API is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. When streaming a compressed response, urllib3 can perform decoding or decompression based on the HTTP Content-Encoding header (e.g., gzip, deflate, br, or zstd). The library must read compressed data from the network and decompress it until the requested chunk size is met. Any resulting decompressed data that exceeds the requested amount is held in an internal buffer for the next read operation. The decompression logic could cause urllib3 to fully decode a small amount of highly compressed data in a single operation. This can result in excessive resource consumption (high CPU usage and massive memory allocation for the decompressed data.",
           "Severity": "HIGH",
@@ -1603,8 +1593,8 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:1087",
             "https://access.redhat.com/errata/RHSA-2026:1239",
-            "https://access.redhat.com/errata/RHSA-2026:1254",
             "https://access.redhat.com/security/cve/CVE-2025-66471",
             "https://advisory.echohq.com/cve/CVE-2025-66471",
             "https://bugzilla.redhat.com/2419455",
@@ -1618,7 +1608,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66471",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-21441",
             "https://errata.almalinux.org/9/ALSA-2026-1239.html",
-            "https://errata.rockylinux.org/RLSA-2026:1254",
+            "https://errata.rockylinux.org/RLSA-2026:1087",
             "https://github.com/advisories/GHSA-2xpw-w6gg-jr37",
             "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2026-1994.yaml",
             "https://github.com/urllib3/urllib3",
@@ -1661,7 +1651,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:ddf282230da6a5741244cc117391c03d2c56e3bcd36204e09f7cef21bbba9a1e",
+          "Fingerprint": "sha256:77cac7c5ab37790eb8e545060456b64e53166bcd322f553fe5cbd3215949ac5f",
           "Title": "urllib3: urllib3 vulnerable to decompression-bomb safeguard bypass when following HTTP redirects (streaming API)",
           "Description": "urllib3 is an HTTP client library for Python. urllib3's streaming API is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. urllib3 can perform decoding or decompression based on the HTTP `Content-Encoding` header (e.g., `gzip`, `deflate`, `br`, or `zstd`). When using the streaming API, the library decompresses only the necessary bytes, enabling partial content consumption. Starting in version 1.22 and prior to version 2.6.3, for HTTP redirect responses, the library would read the entire response body to drain the connection and decompress the content unnecessarily. This decompression occurred even before any read methods were called, and configured read limits did not restrict the amount of decompressed data. As a result, there was no safeguard against decompression bombs. A malicious server could exploit this to trigger excessive resource consumption on the client. Applications and libraries are affected when they stream content from untrusted sources by setting `preload_content=False` when they do not disable redirects. Users should upgrade to at least urllib3 v2.6.3, in which the library does not decode content of redirect responses when `preload_content=False`. If upgrading is not immediately possible, disable redirects by setting `redirect=False` for requests to untrusted source.",
           "Severity": "HIGH",
@@ -1823,7 +1813,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66471",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-21441",
             "https://errata.almalinux.org/9/ALSA-2026-1239.html",
-            "https://errata.rockylinux.org/RLSA-2026:1254",
+            "https://errata.rockylinux.org/RLSA-2026:1087",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/8864ac407bba8607950025e0979c4c69bc7abc7b",
             "https://github.com/urllib3/urllib3/security/advisories/GHSA-38jv-5279-wg99",
@@ -1861,7 +1851,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:33cc9447c9b683c3c0a274fd56e88919330f9b3610c93cf6e1748f00ac8876d4",
+          "Fingerprint": "sha256:b55432cc49fdb93f550b65e178b6d040013d4a8b6d809d93f7a38c197478efab",
           "Title": "urllib3: urllib3: Information disclosure via cross-origin redirects forwarding sensitive headers",
           "Description": "urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=False) still forward these sensitive headers. This vulnerability is fixed in 2.7.0.",
           "Severity": "HIGH",
@@ -1877,7 +1867,7 @@
             "oracle-oval": 2,
             "photon": 2,
             "redhat": 2,
-            "rocky": 2,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -1897,17 +1887,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:28158",
             "https://access.redhat.com/errata/RHSA-2026:28159",
-            "https://access.redhat.com/errata/RHSA-2026:36732",
             "https://access.redhat.com/security/cve/CVE-2026-44431",
             "https://advisory.echohq.com/cve/CVE-2026-44431",
             "https://bugzilla.redhat.com/2477154",
             "https://bugzilla.redhat.com/2477167",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2477154",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2477167",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-44431",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-44432",
             "https://errata.almalinux.org/9/ALSA-2026-28159.html",
-            "https://errata.rockylinux.org/RLSA-2026:36732",
+            "https://errata.rockylinux.org/RLSA-2026:28158",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/security/advisories/GHSA-qccp-gfcp-xxvc",
             "https://linux.oracle.com/cve/CVE-2026-44431.html",
@@ -1942,7 +1934,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:e5218939188048b17534ec037e0d6eaa349f6ad2ba0749f33346d92745387bbc",
+          "Fingerprint": "sha256:147345c6510bd547097bd688b21c767c204b2be6731a61c1946c4ed06b2b5cdb",
           "Title": "urllib3: urllib3: Traffic interception via HTTPS proxy TLS configuration override",
           "Description": "urllib3 is an HTTP client library for Python. From 1.26.0 until 2.8.0, the proxy_ssl_context, proxy_assert_hostname, proxy_assert_fingerprint, ssl_context, cert_reqs, verify_mode, use_forwarding_for_https=True, and CERT_NONE configuration paths fail to remain separated because target-server TLS settings are incorrectly applied to the HTTPS proxy connection. The trigger is that an application uses an HTTPS proxy and configures target-server TLS settings that must remain separate from the proxy TLS handshake, including HTTPS forwarding with target-specific identity or credentials. Applying cert_reqs=CERT_NONE can overwrite proxy_ssl_context.verify_mode in place, and the mutation persists so later connections reusing the same context may connect to the HTTPS proxy without certificate verification. The attack mechanism is that an attacker intercepts and impersonates the HTTPS proxy after the effective proxy policy accepts the attacker's certificate. The impact is that the attacker can observe or modify forwarded traffic or receive a target TLS client certificate, while CONNECT tunneling still preserves the separate end-to-end target TLS connection. This issue is fixed in version 2.8.0.",
           "Severity": "HIGH",
@@ -1976,7 +1968,6 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:90494",
-            "https://access.redhat.com/errata/RHSA-2026:92474",
             "https://access.redhat.com/security/cve/CVE-2026-97687",
             "https://advisory.echohq.com/cve/CVE-2026-97687",
             "https://bugzilla.redhat.com/2543245",
@@ -1987,7 +1978,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97687",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97689",
             "https://errata.almalinux.org/9/ALSA-2026-90494.html",
-            "https://errata.rockylinux.org/RLSA-2026:92474",
+            "https://errata.rockylinux.org/RLSA-2026:90494",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/07408cec79d1856d81bb42c74a904a24fdb9e465",
             "https://github.com/urllib3/urllib3/commit/b6447295fff7b38fdffc67e0df9712d60cef3cc3",
@@ -2023,7 +2014,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:3c3f569c8e6d6beda8fd3a108b6cfe5b02210b109ee77be02d692b9ab76382f7",
+          "Fingerprint": "sha256:2c4535e21a1ea976931230cd6db1c842aafb8e8ddfe415007590df340465b4f5",
           "Title": "urllib3: urllib3: Denial of Service via unbounded memory allocation in chunk parser",
           "Description": "urllib3 is an HTTP client library for Python. From 1.10.3 until 2.8.0, the HTTPResponse.read_chunked and HTTPResponse.stream methods can allocate unbounded memory because the streaming chunk parser buffers the chunk-size field until newline or EOF without a length bound. The trigger is that a malicious server returns Transfer-Encoding: chunked followed by a very long run of bytes without a newline. The attack mechanism is that a malicious HTTP server sends a very long unterminated chunk-size line. The impact is that unbounded memory allocation can exhaust the client process. This issue is fixed in version 2.8.0.",
           "Severity": "HIGH",
@@ -2058,16 +2049,17 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:90494",
-            "https://access.redhat.com/errata/RHSA-2026:90759",
             "https://access.redhat.com/security/cve/CVE-2026-97689",
             "https://advisory.echohq.com/cve/CVE-2026-97689",
             "https://bugzilla.redhat.com/2543245",
             "https://bugzilla.redhat.com/2543255",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2543245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2543255",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97687",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97689",
             "https://errata.almalinux.org/9/ALSA-2026-90494.html",
-            "https://errata.rockylinux.org/RLSA-2026:90759",
+            "https://errata.rockylinux.org/RLSA-2026:90494",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/cd770b059b543be29298ea5c52afb0b1b090f5ed",
             "https://github.com/urllib3/urllib3/releases/tag/2.8.0",
@@ -2102,7 +2094,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:c7c321d44e2925091af651cb0b9b53454487db397f5afc6eadff5440ebf3baab",
+          "Fingerprint": "sha256:1e9e06df5854067e6c1482423f83a30533a9b033ad5c7c57ee5355be0fe8ce2c",
           "Title": "urllib3: Request body not stripped after redirect from 303 status changes request method to GET",
           "Description": "urllib3 is a user-friendly HTTP client library for Python. urllib3 previously wouldn't remove the HTTP request body when an HTTP redirect response using status 301, 302, or 303 after the request had its method changed from one that could accept a request body (like `POST`) to `GET` as is required by HTTP RFCs. Although this behavior is not specified in the section for redirects, it can be inferred by piecing together information from different sections and we have observed the behavior in other major HTTP client implementations like curl and web browsers. Because the vulnerability requires a previously trusted service to become compromised in order to have an impact on confidentiality we believe the exploitability of this vulnerability is low. Additionally, many users aren't putting sensitive data in HTTP request bodies, if this is the case then this vulnerability isn't exploitable. Both of the following conditions must be true to be affected by this vulnerability: 1. Using urllib3 and submitting sensitive information in the HTTP request body (such as form data or JSON) and 2. The origin service is compromised and starts redirecting using 301, 302, or 303 to a malicious peer or the redirected-to service becomes compromised. This issue has been addressed in versions 1.26.18 and 2.0.7 and users are advised to update to resolve this issue. Users unable to update should disable redirects for services that aren't expecting to respond with redirects with `redirects=False` and disable automatic redirects with `redirects=False` and handle 301, 302, and 303 redirects manually by stripping the HTTP request body.",
           "Severity": "MEDIUM",
@@ -2139,19 +2131,20 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2024:0116",
             "https://access.redhat.com/errata/RHSA-2024:2132",
             "https://access.redhat.com/security/cve/CVE-2023-45803",
             "https://bugzilla.redhat.com/2246840",
             "https://bugzilla.redhat.com/2257028",
             "https://bugzilla.redhat.com/2257854",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2242493",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2246840",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2257028",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2257854",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-43804",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-45803",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-52323",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-22195",
             "https://errata.almalinux.org/9/ALSA-2024-2132.html",
-            "https://errata.rockylinux.org/RLSA-2024:0116",
+            "https://errata.rockylinux.org/RLSA-2024:2132",
             "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2023-212.yaml",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/4e50fbc5db74e32cabd5ccc1ab81fc103adfe0b3",
@@ -2199,7 +2192,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:d38cbe3a98287af811e151a2868f3bdfbc16d274ede365f236b28085100be2f8",
+          "Fingerprint": "sha256:88cd720f1abe64dfb3cf6476ded6b8edc59cad4daec60e2778b404e35118cb7b",
           "Title": "urllib3: proxy-authorization request header is not stripped during cross-origin redirects",
           "Description": " urllib3 is a user-friendly HTTP client library for Python. When using urllib3's proxy support with `ProxyManager`, the `Proxy-Authorization` header is only sent to the configured proxy, as expected. However, when sending HTTP requests *without* using urllib3's proxy support, it's possible to accidentally configure the `Proxy-Authorization` header even though it won't have any effect as the request is not using a forwarding proxy or a tunneling proxy. In those cases, urllib3 doesn't treat the `Proxy-Authorization` HTTP header as one carrying authentication material and thus doesn't strip the header on cross-origin redirects. Because this is a highly unlikely scenario, we believe the severity of this vulnerability is low for almost all users. Out of an abundance of caution urllib3 will automatically strip the `Proxy-Authorization` header during cross-origin redirects to avoid the small chance that users are doing this on accident. Users should use urllib3's proxy support or disable automatic redirects to achieve safe processing of the `Proxy-Authorization` header, but we still decided to strip the header by default in order to further protect users who aren't using the correct approach. We believe the number of usages affected by this advisory is low. It requires all of the following to be true to be exploited: 1. Setting the `Proxy-Authorization` header without using urllib3's built-in proxy support. 2. Not disabling HTTP redirects. 3. Either not using an HTTPS origin server or for the proxy or target origin to redirect to a malicious origin. Users are advised to update to either version 1.26.19 or version 2.2.2. Users unable to upgrade may use the `Proxy-Authorization` header with urllib3's `ProxyManager`, disable HTTP redirects using `redirects=False` when sending requests, or not user the `Proxy-Authorization` header as mitigations.",
           "Severity": "MEDIUM",
@@ -2234,7 +2227,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2024:5309",
             "https://access.redhat.com/errata/RHSA-2024:9458",
             "https://access.redhat.com/security/cve/CVE-2024-37891",
             "https://bugzilla.redhat.com/2292788",
@@ -2242,7 +2234,7 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-37891",
             "https://errata.almalinux.org/9/ALSA-2024-9458.html",
-            "https://errata.rockylinux.org/RLSA-2024:5309",
+            "https://errata.rockylinux.org/RLSA-2024:9458",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/40b6d1605814dd1db0a46e202d6e56f2e4c9a468",
             "https://github.com/urllib3/urllib3/commit/accff72ecc2f6cf5a76d9570198a93ac7c90270e",
@@ -2281,7 +2273,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:06522e1aeb0fbdd1558c7fd132662cf04acc60b3522699899d9fc2a8a09741d0",
+          "Fingerprint": "sha256:3626180b04c96c48f7217ca44ee463a0130e601ac2fb4652f82d1aec607ae601",
           "Title": "urllib3: urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
           "Description": "urllib3 is a user-friendly HTTP client library for Python. Prior to 2.5.0, it is possible to disable redirects for all requests by instantiating a PoolManager and specifying retries in a way that disable redirects. By default, requests and botocore users are not affected. An application attempting to mitigate SSRF or open redirect vulnerabilities by disabling redirects at the PoolManager level will remain vulnerable. This issue has been patched in version 2.5.0.",
           "Severity": "MEDIUM",

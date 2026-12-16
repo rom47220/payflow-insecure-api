@@ -1,30 +1,33 @@
 # PayFlow — Décisions de sécurité
 
-**Auteurs : Lucas DUMOULIN ; Romain DUMOULIN.**
+Lucas et Romain Dumoulin · DevSecOps
 
-## 1. Secrets et hygiène Git
+### 1. Secrets et historique Git
 
-Secrets externalisés par `os.getenv`. Exception Gitleaks limitée au détecteur Stripe, au chemin et à la ligne exacte de la fixture. Preuve locale isolée : PAT temporaire `Verified=True` (code 183), puis révoqué ; nouveau scan sans résultat vérifié (code 0). Aucune valeur publiée. `git-filter-repo` : suppression du `.env` historique et remplacement de sept valeurs. Clone neuf contrôlé : Gitleaks et TruffleHog sans alerte retenue ; rapport Trivy initial inchangé.
+Le binôme a testé localement un jeton GitHub temporaire sans privilège. TruffleHog l’a confirmé (`Verified=True`, code 183). Après révocation immédiate, le second scan a renvoyé 0 secret vérifié (code 0). La révocation protège aussi contre les copies déjà récupérées.
 
-## 2. SAST et requalification
+Après passage à `os.getenv`, `git-filter-repo` a retiré le fichier `.env` et les anciennes valeurs de `app/config.py` de l’historique. Dans `.gitleaks.toml`, seule la règle Stripe sur la ligne fictive exacte de `tests/test_api.py` est exemptée.
 
-`merchant_id` (URL → SQL) : requête paramétrée ; `host` (entrée → shell) : suppression du subprocess au profit du JSON ; `config_yaml` (JSON → désérialisation) : `safe_load`, dictionnaire exigé, HTTP 400 si invalide. MD5 conservé pour l’ETag de cache public imposé par les tests, sans usage cryptographique : `nosemgrep` ciblant uniquement la règle MD5. Six tests réussis ; Semgrep `--error` : zéro alerte active sur 200 règles.
+### 2. Faux positif Semgrep
 
-## 3. SCA et atteignabilité
+Dans `app/main.py`, `GET /invoices/{invoice_id}/etag` calcule le MD5 de l’identifiant, du montant et de la devise. Le test impose cet ETag de cache, sans usage de sécurité. Le commentaire `nosemgrep` cible uniquement cette ligne et la règle `python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5`.
 
-Initial conservé : `triage/trivy_initial_report.json`, 28 alertes. FastAPI 0.109.0 → Starlette 0.35.1 transitive : CVE-2024-47874, DoS multipart. Aucun usage `Form`, `UploadFile` ou `request.form` identifié dans `app/` ; revue non exhaustive du framework, donc mise à jour sans exception. FastAPI 0.168.1 / Starlette 1.10.0 ; dépendances résolues figées. urllib3 était direct et requis par Requests. `pip check`, six tests et gate Trivy FS réussis : zéro HIGH/CRITICAL corrigible.
+### 3. Dépendance transitive et atteignabilité
 
-## 4. Conteneur et infrastructure
+FastAPI 0.109.0, dépendance directe, installait Starlette 0.35.1. La CVE-2024-47874 concerne le traitement multipart. La revue des routes n’a révélé aucun appel à `request.form()`, `Form` ou `UploadFile`. Aucun chemin identifié, sans garantie d’inaccessibilité. Starlette a été mise à jour en 1.10.0.
+
+### 4. Docker — Mesures locales
 
 | Mesure | Avant | Après |
 |---|---:|---:|
-| Taille (octets) | 1801484966 | 296573860 |
+| Taille disque | 1 820 Mo | 299 Mo |
 | UID | 0 | 10001 |
-| curl / wget / nc / vim | Présents | Absents |
-| HIGH / CRITICAL corrigibles | 182 / 1 | 0 / 0 |
+| Shell | Présent | Présent (Slim) |
+| curl, wget, nc, vim | Présents | Absents du PATH |
+| Alertes HIGH et CRITICAL corrigeables | 185 | 0 |
 
-Multi-stage slim, `.dockerignore`, copie limitée à `app/` ; taille −83,5 %. Shell conservé ; Debian 13.8 → 12.15. API et SQLite validés en lecture seule avec `/tmp` temporaire, capacités retirées et `no-new-privileges`. Trivy analyse OS et Python. IaC : bucket privé/versionné avec logs ; SQL privé, TLS, sauvegardes et journalisation ; Kubernetes non-root, ressources bornées, sondes et NetworkPolicy. Checkov : 89 Kubernetes + 48 Terraform réussis, zéro ignoré. Terraform 1.9.8 `validate` réussi, Google 5.45.2 verrouillé. Aucun déploiement.
+### 5. Priorisation P0–P4
 
-## 5. Triage automatisé
+Le score multiplie contexte, sévérité et exploitabilité. Sur les 12 cas simulés, une alerte inaccessible vaut 0 (P4) même avec un CVSS de 10. Une exploitation active sur un actif critique peut atteindre 27 (P0).
 
-Score = contexte × sévérité × exploitabilité. P0 ≥18 : <24 h ; P1 ≥12 : 7 j ; P2 ≥6 : 30 j ; P3 ≥2 : 90 j ; P4 ≤1 : clôture selon barème. Mock pédagogique : 12 entrées, distribution P0→P4 **2/2/2/3/3** ; `UNREACHABLE` annule le score même à CVSS 10, exploitation active et exposition critique peuvent produire P0. Trivy initial : 28 entrées, **0/0/12/16/0** ; contexte 3 supposé, exploitabilité 1 provisoire, KEV/PoC et atteignabilité non enrichis. Inconnu ≠ inatteignable ; absence de P0 ≠ absence d’urgence. Python 3.12 : code 0. Détails : `triage/report_p0_p4.md`.
+Les 28 alertes Trivy initiales manquent de contexte, de statut CISA KEV et de données d’atteignabilité. Avec un contexte supposé de 3 et une exploitabilité de 1, le score plafonne à 9. Les 12 P2 et 16 P3 restent donc provisoires.

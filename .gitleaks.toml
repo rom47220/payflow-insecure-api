@@ -1,18 +1,10 @@
-title = "PayFlow - regles par defaut et exception de test ciblee"
-
 [extend]
 useDefault = true
 
-[[rules]]
-id = "payflow-signing-key"
-description = "Detecte le format de cle JWT specifique au laboratoire PayFlow"
-regex = '''pf_live_sec_[A-Za-z0-9]+'''
-keywords = ["pf_live_sec_"]
-
-[allowlist]
-description = "Fixture exacte dans tests/test_api.py, uniquement pour le detecteur Stripe"
+[[allowlists]]
+description = "Cle Stripe fictive utilisee uniquement pour les tests unitaires"
 targetRules = ["stripe-access-token"]
 condition = "AND"
 paths = ['''^tests/test_api\.py$''']
 regexTarget = "line"
-regexes = ['''^\s*TEST_WEBHOOK_SIGNATURE_KEY\s*=\s*"sk_test_51PayFlowUnitTestMockKey00000000000000000000000000"\s*$''']
+regexes = ['''^\s*TEST_WEBHOOK_SIGNATURE_KEY = "sk_test_51PayFlowUnitTestMockKey00000000000000000000000000"\s*$''']

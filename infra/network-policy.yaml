@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: payflow-restrict
+  name: payflow-policy
   namespace: production
 spec:
   podSelector:
@@ -9,23 +9,9 @@ spec:
       app: payflow-insecure-api
   policyTypes:
     - Ingress
-    - Egress
   ingress:
     - from:
         - podSelector: {}
       ports:
         - protocol: TCP
           port: 8000
-  egress:
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-          podSelector:
-            matchLabels:
-              k8s-app: kube-dns
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
