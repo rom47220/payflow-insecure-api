@@ -28,6 +28,7 @@ jobs:
           image-ref: payflow:test
           scanners: vuln
           severity: HIGH,CRITICAL
+          limit-severities-for-sarif: true
           ignore-unfixed: true
           exit-code: "1"
           format: sarif
